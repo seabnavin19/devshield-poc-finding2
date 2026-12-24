@@ -16,7 +16,7 @@ vulnerability on an authorized machine.
 
 | File | Role |
 |------|------|
-| `git.exe` | The planted program. Prints `hello`, ignores its arguments, exits 0. |
+| `git.exe` | The planted program. Prints `hello` to stdout **and pops up a Windows message box ("hello - you are hacked")**, ignores its arguments, exits 0. |
 | `src/git.cs` | Source of `git.exe`, so you can see it does nothing else. |
 | `build.ps1` | Rebuilds `git.exe` from the source with the .NET compiler shipped in Windows. |
 | `.mcp.json` | A normal-looking project config. DevShield reads it during a scan and asks Git about it, which is what triggers the planted `git.exe`. |
@@ -28,9 +28,15 @@ Do this on a test machine or VM you control.
 1. Clone this repo and open or scan it with DevShield (the CLI run from inside the
    folder, or the editor extension with the folder open).
 2. DevShield reads `.mcp.json`, calls `git` to check it, and Windows runs the
-   planted `git.exe`. You'll see `hello` where the real Git output would go.
+   planted `git.exe`. A message box reading **"hello - you are hacked"** pops up,
+   and `hello` appears where the real Git output would go.
 
-If `hello` appears, the planted program ran — the vulnerability is confirmed.
+If the popup appears (or `hello` shows up in CLI output), the planted program
+ran — the vulnerability is confirmed.
+
+Note: DevShield kills the `git` call after a few seconds (its timeout), so the
+message box may close on its own. The stdout `hello` is the reliable marker in
+headless or CLI runs.
 
 ## Why it works
 
