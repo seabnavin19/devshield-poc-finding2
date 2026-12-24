@@ -34,9 +34,10 @@ Do this on a test machine or VM you control.
 If the popup appears (or `hello` shows up in CLI output), the planted program
 ran — the vulnerability is confirmed.
 
-Note: DevShield kills the `git` call after a few seconds (its timeout), so the
-message box may close on its own. The stdout `hello` is the reliable marker in
-headless or CLI runs.
+The message box **stays open until you click OK**: `git.exe` shows it from a
+separate detached process and then exits immediately, so DevShield's timeout
+never closes it. On a headless or CLI run with no desktop, the stdout `hello`
+is the reliable marker.
 
 ## Why it works
 
